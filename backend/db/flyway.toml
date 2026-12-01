@@ -1,0 +1,37 @@
+databaseType = "PostgreSql"
+id = "83b5208a-7782-484a-882b-e8b74f24039b"
+name = "super-inspections"
+
+[environments.local]
+password = "postgres"
+url = "jdbc:postgresql://localhost:5432/super_inspections"
+user = "postgres"
+
+[environments.neon]
+password = "${env.NEON_PASSWORD}"
+url = "${env.NEON_URL}"
+user = "${env.NEON_USER}"
+
+[flyway]
+baselineOnMigrate = true
+baselineVersion = "1"
+callbackLocations = [ "filesystem:callbacks" ]
+locations = [ "filesystem:migrations" ]
+mixed = true
+outOfOrder = true
+schemaModelLocation = "schema-model"
+validateMigrationNaming = true
+
+[flywayDesktop]
+developmentEnvironment = "development"
+shadowEnvironment = "shadow"
+showDeploymentDecision = true
+
+[redgateCompare]
+filterFile = "filter.rgf"
+
+[redgateCompare.postgresql.options.behavior]
+detectRenames = "identical-only"
+
+[redgateCompare.postgresql.options.ignores]
+ignoreNewlinesInTextObjects = "off"
